@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día de la Mujer - Experiencia Interactiva</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Dancing+Script:wght@500;700&amp;family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes cosmic-burst {
+      0% { 
+        transform: translate(0, 0) scale(1.5) rotate(0deg); 
+        opacity: 1;
+        filter: drop-shadow(0 0 20px currentColor);
+      }
+      100% { 
+        transform: translate(var(--tx), var(--ty)) scale(0) rotate(720deg); 
+        opacity: 0;
+      }
+    }
+    @keyframes spiral-fall {
+      0% {
+        transform: translateY(-100vh) rotateZ(0deg) rotateX(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotateZ(360deg) rotateX(180deg);
+        opacity: 0;
+      }
+    }
+    @keyframes twinkle-pulse {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    @keyframes bounce-in {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes slide-in-up {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes text-reveal {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes shimmer {
+      0% { text-shadow: 0 0 10px rgba(34, 211, 238, 0.5); }
+      50% { text-shadow: 0 0 30px rgba(34, 211, 238, 1); }
+      100% { text-shadow: 0 0 10px rgba(34, 211, 238, 0.5); }
+    }
+    .cosmic-firework { animation: cosmic-burst 1.5s ease-out forwards; position: fixed; pointer-events: none; }
+    .spiral-confetti { animation: spiral-fall 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; position: fixed; pointer-events: none; }
+    .twinkle { animation: twinkle-pulse 0.6s ease-out forwards; position: fixed; pointer-events: none; }
+    .bounce-container { animation: bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .message-card { animation: slide-in-up 0.8s ease-out; }
+    .text-reveal { animation: text-reveal 1s ease-out; }
+    .float-animation { animation: float 3s ease-in-out infinite; }
+    .shimmer-text { animation: shimmer 2s ease-in-out infinite; }
+    body { box-sizing: border-box; }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gradient-to-br from-pink-900 via-red-800 to-orange-900 overflow-auto">
+  <div class="min-h-full p-6 md:p-10 flex flex-col">
+   <!-- Pantalla inicial con botón interactivo -->
+   <div id="intro-screen" class="fixed inset-0 bg-gradient-to-br from-pink-800 via-red-700 to-orange-800 flex flex-col items-center justify-center z-50">
+    <div class="text-center">
+     <div class="text-6xl md:text-8xl mb-6 float-animation">
+      💎
+     </div>
+     <h1 id="intro-title" class="text-5xl md:text-7xl font-bold bg-gradient-to-r from-yellow-200 via-orange-200 to-rose-200 bg-clip-text text-transparent mb-4 shimmer-text" style="font-family: 'Playfair Display', serif;">Celebración de Ti</h1>
+     <p class="text-xl md:text-2xl text-orange-100 mb-12" style="font-family: 'Montserrat', sans-serif;">¡Descubre tu brillo especial! 💖✨</p><button id="open-btn" class="relative px-12 py-4 bg-gradient-to-r from-yellow-300 via-orange-300 to-rose-400 text-white text-lg font-semibold rounded-full hover:shadow-2xl transform hover:scale-105 transition-all duration-300" style="font-family: 'Montserrat', sans-serif;"> 💖 ABRIR REGALO 💖 </button>
+    </div>
+   </div><!-- Contenido principal (oculto inicialmente) -->
+   <div id="main-content" class="hidden flex-1 flex flex-col">
+    <!-- Header -->
+    <header class="text-center mb-8">
+     <div class="inline-flex items-center gap-3 mb-4">
+      <span class="text-4xl">💖</span>
+      <h1 id="main-title" class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-yellow-300 via-orange-300 to-rose-300 bg-clip-text text-transparent shimmer-text" style="font-family: 'Playfair Display', serif;">Celebración de Ti</h1><span class="text-4xl">💖</span>
+     </div>
+     <p class="text-lg text-orange-100" style="font-family: 'Montserrat', sans-serif;">Tu momento de brillar y transformar</p>
+    </header><!-- Mensaje Principal -->
+    <div class="flex-1 flex flex-col items-center justify-center max-w-5xl mx-auto w-full">
+     <div class="message-card bg-gradient-to-br from-pink-700/60 to-red-700/60 backdrop-blur-sm rounded-3xl shadow-2xl p-8 md:p-12 border-4 border-yellow-300/40">
+      <div class="text-5xl mb-6 text-center animate-bounce">
+       💖
+      </div>
+      <p id="custom-message" class="text-xl md:text-2xl leading-relaxed text-orange-50 text-center mb-8 text-reveal" style="font-family: 'Dancing Script', cursive;">Eres la autora de tu propia historia. Cada día es una página en blanco esperando a ser escrita con tus sueños, decisiones y acciones. No eres solo una espectadora en la vida, eres la protagonista. Tu voz importa, tus ideas cuentan, tus sueños merecen realizarse. Camina hacia adelante con la cabeza alta, sabiendo que dentro de ti existe una fuerza inquebrantable. Eres suficiente, eres valiosa, eres digna. 🌟💖✨</p>
+      <div class="flex justify-center gap-4 text-5xl mb-8">
+       <span class="float-animation">💖</span> <span class="float-animation" style="animation-delay: 0.2s">🌹</span> <span class="float-animation" style="animation-delay: 0.4s">✨</span>
+      </div>
+      <div class="text-center text-orange-100 font-semibold text-lg" style="font-family: 'Montserrat', sans-serif;">
+       Tu voz es tu poder 💖
+      </div>
+     </div>
+    </div><!-- Footer -->
+    <footer class="text-center mt-12 pb-6">
+     <div class="inline-flex items-center gap-2 px-6 py-3 bg-pink-700/50 backdrop-blur-sm rounded-full border border-yellow-300/40">
+      <span class="text-yellow-300">♀</span> <span class="text-orange-100 text-sm" style="font-family: 'Montserrat', sans-serif;">Celebrando el brillo que hay dentro de ti</span> <span class="text-yellow-300">♀</span>
+     </div>
+    </footer>
+   </div>
+  </div>
+  <script>
+    // Función para crear fuegos artificiales con ROSAS Y REGALOS
+    function createCosmicFireworks() {
+      const giftEmojis = ['💖', '🎁', '🌹', '💝', '✨', '🎀', '💐'];
+      
+      // Primer efecto: Explosión de regalos y rosas desde el centro
+      for (let i = 0; i < 55; i++) {
+        setTimeout(() => {
+          const firework = document.createElement('div');
+          firework.textContent = giftEmojis[Math.floor(Math.random() * giftEmojis.length)];
+          firework.className = 'cosmic-firework text-5xl md:text-6xl';
+          
+          const angle = (Math.random() * Math.PI * 2);
+          const velocity = 300 + Math.random() * 450;
+          const tx = Math.cos(angle) * velocity;
+          const ty = Math.sin(angle) * velocity;
+          
+          firework.style.setProperty('--tx', `${tx}px`);
+          firework.style.setProperty('--ty', `${ty}px`);
+          firework.style.left = window.innerWidth / 2 + 'px';
+          firework.style.top = window.innerHeight / 2 + 'px';
+          
+          document.body.appendChild(firework);
+          
+          setTimeout(() => firework.remove(), 1500);
+        }, i * 25);
+      }
+      
+      // Segundo efecto: Lluvia de pétalos y lazos cayendo
+      setTimeout(() => {
+        for (let i = 0; i < 40; i++) {
+          setTimeout(() => {
+            const confetti = document.createElement('div');
+            confetti.textContent = ['🌹', '🎀', '💖', '💝', '🎁', '✨', '💐', '🌺'][Math.floor(Math.random() * 8)];
+            confetti.className = 'spiral-confetti text-4xl md:text-5xl';
+            
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.top = '-100px';
+            
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 2500);
+          }, i * 40);
+        }
+      }, 700);
+      
+      // Tercer efecto: Chispas brillantes doradas y rosas
+      setTimeout(() => {
+        for (let i = 0; i < 35; i++) {
+          setTimeout(() => {
+            const spark = document.createElement('div');
+            spark.textContent = ['✨', '💫', '⭐'][Math.floor(Math.random() * 3)];
+            spark.className = 'twinkle text-3xl';
+            
+            spark.style.left = Math.random() * window.innerWidth + 'px';
+            spark.style.top = Math.random() * window.innerHeight + 'px';
+            
+            document.body.appendChild(spark);
+            
+            setTimeout(() => spark.remove(), 600);
+          }, i * 60);
+        }
+      }, 1600);
+    }
+
+    // Evento del botón de abrir
+    document.getElementById('open-btn').addEventListener('click', () => {
+      createCosmicFireworks();
+      
+      setTimeout(() => {
+        document.getElementById('intro-screen').classList.add('hidden');
+        document.getElementById('main-content').classList.remove('hidden');
+        lucide.createIcons();
+      }, 500);
+    });
+
+    // Configuración del Element SDK
+    const defaultConfig = {
+      main_title: "Celebración de Ti",
+      custom_message: "Eres la autora de tu propia historia. Cada día es una página en blanco esperando a ser escrita con tus sueños, decisiones y acciones. No eres solo una espectadora en la vida, eres la protagonista. Tu voz importa, tus ideas cuentan, tus sueños merecen realizarse. Camina hacia adelante con la cabeza alta, sabiendo que dentro de ti existe una fuerza inquebrantable. Eres suficiente, eres valiosa, eres digna. 🌟💚✨",
+      font_family: "Playfair Display",
+      font_size: 16
+    };
+
+    // Inicializar Element SDK
+    window.elementSdk.init({
+      defaultConfig,
+      
+      onConfigChange: async (config) => {
+        // Actualizar título
+        const titleEl = document.getElementById('main-title');
+        if (titleEl) {
+          titleEl.textContent = config.main_title || defaultConfig.main_title;
+        }
+        
+        const introTitleEl = document.getElementById('intro-title');
+        if (introTitleEl) {
+          introTitleEl.textContent = config.main_title || defaultConfig.main_title;
+        }
+
+        // Actualizar mensaje
+        const messageEl = document.getElementById('custom-message');
+        if (messageEl) {
+          messageEl.textContent = config.custom_message || defaultConfig.custom_message;
+        }
+
+        // Aplicar fuente
+        const fontFamily = config.font_family || defaultConfig.font_family;
+        document.querySelectorAll('[style*="font-family"]').forEach(el => {
+          if (el.style.fontFamily && (el.style.fontFamily.includes('Playfair') || el.style.fontFamily.includes('Dancing'))) {
+            el.style.fontFamily = `${fontFamily}, ${el.style.fontFamily}`;
+          }
+        });
+
+        // Aplicar tamaño de fuente
+        const baseSize = config.font_size || defaultConfig.font_size;
+        document.documentElement.style.fontSize = `${baseSize}px`;
+      },
+
+      mapToCapabilities: (config) => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      }),
+
+      mapToEditPanelValues: (config) => new Map([
+        ["main_title", config.main_title || defaultConfig.main_title],
+        ["custom_message", config.custom_message || defaultConfig.custom_message]
+      ])
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d97cfc2f4fcd72e',t:'MTc3MzAzNTUyNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
